@@ -31,7 +31,6 @@
   background: transparent;
 }
 
-.shinchan-cycle-rtl video { transform: scaleX(-1); }
 .shinchan-cycle-ltr { animation: shinchanPassLeftToRight 5s linear forwards; }
 .shinchan-cycle-rtl { animation: shinchanPassRightToLeft 5s linear forwards; }
 
