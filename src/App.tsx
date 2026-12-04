@@ -941,19 +941,28 @@ export default function App() {
     }
 
     let hideTimer: number | undefined;
+    let intervalId: number | undefined;
+
     const triggerPass = () => {
       const direction: 'ltr' | 'rtl' = cyclePassIndexRef.current % 2 === 0 ? 'ltr' : 'rtl';
       cyclePassIndexRef.current += 1;
       setCyclePass((previous) => ({ active: true, direction, runId: previous.runId + 1 }));
+
       if (hideTimer !== undefined) window.clearTimeout(hideTimer);
       hideTimer = window.setTimeout(() => {
         setCyclePass((previous) => ({ ...previous, active: false }));
-      }, 5000);
+      }, 5200);
     };
 
-    const intervalId = window.setInterval(triggerPass, 15000);
+    // Start shortly after the visitor leaves the hero; then alternate directions.
+    const firstPassTimer = window.setTimeout(() => {
+      triggerPass();
+      intervalId = window.setInterval(triggerPass, 18000);
+    }, 1200);
+
     return () => {
-      window.clearInterval(intervalId);
+      window.clearTimeout(firstPassTimer);
+      if (intervalId !== undefined) window.clearInterval(intervalId);
       if (hideTimer !== undefined) window.clearTimeout(hideTimer);
     };
   }, [isAdminRoute, showIntro, isCartOpen, myPageOpen, isInHeroSection]);
@@ -1096,7 +1105,16 @@ export default function App() {
           aria-hidden="true"
           className={`shinchan-cycle-prop ${cyclePass.direction === 'ltr' ? 'shinchan-cycle-ltr' : 'shinchan-cycle-rtl'}`}
         >
-          <video src="/shinchan-site.webm" aria-hidden="true" autoPlay muted loop playsInline preload="auto" />
+          <video
+            src="/shinchan-site.webm"
+            aria-hidden="true"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+          />
         </div>
       )}
 
