@@ -1,32 +1,76 @@
-# React + TypeScript + Vite
+<div align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# Yummy Cake Shop
+### A delightful digital storefront for cakes and celebrations.
 
-Currently, two official plugins are available:
+[![Live website](https://img.shields.io/badge/Live%20website-Open-0A66C2?logo=vercel&logoColor=white)](https://yummycakesorg.vercel.app)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=111)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-powered-646CFF?logo=vite&logoColor=white)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**A customer-facing cake shop experience focused on visual product discovery and convenient online browsing.**
 
-## React Compiler
+</div>
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the Oxlint configuration
+## 🍰 Overview
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+Yummy Cake Shop is a web application created to make it easier for customers to explore cakes and discover products online. The project includes a storefront experience and a separate administration interface.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## ✨ Application areas
+
+- **Customer storefront** — browse the shop and featured products.
+- **Product discovery** — explore cake options through a visual catalogue.
+- **Ordering experience** — support a smoother path from browsing to purchase.
+- **Admin interface** — manage shop-side information through a dedicated screen.
+- **Responsive experience** — designed to work across desktop and mobile screens.
+
+## 🧱 Experience map
+
+```mermaid
+flowchart TD
+ A[Customer] --> B[Storefront]
+ B --> C[Browse products]
+ C --> D[Ordering journey]
+ E[Shop administrator] --> F[Admin interface]
+ F --> G[Shop data]
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## 🛠️ Technology
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Framer Motion
+- Express
+- Redis
+
+## 💻 Run locally
+
+```bash
+git clone https://github.com/sarvesh260207-sketch/yummy-cake-shop.git
+cd yummy-cake-shop
+npm install
+npm run dev
+```
+
+For a production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+## 🌐 Live project
+
+[https://yummycakesorg.vercel.app](https://yummycakesorg.vercel.app)
+
+---
+
+<div align="center">
+
+**Made to bring the cake-shopping experience online. 🎂**
+
+</div>
